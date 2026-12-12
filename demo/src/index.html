@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SAARAN Ceramics — Website Blueprint & Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--ivory:#EDE7DC;--paper:#F6F2EB;--sand:#C9BBA7;--taupe:#8C7863;--charcoal:#292A26;--ink:#1C1D1A;--copper:#A66F4D;--copper-l:#C99474;--line:rgba(41,42,38,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--charcoal);-webkit-font-smoothing:antialiased;line-height:1.6}
+img{display:block;max-width:100%}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--copper)}
+h2.title{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.05;margin-top:12px}
+h2.title em{color:var(--taupe)}
+.lead{max-width:640px;color:rgba(41,42,38,.72);margin-top:14px;font-size:16px}
+section{padding:110px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 12px;font-size:12px;font-weight:600;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn-copper{background:var(--copper);color:var(--ivory)}.btn-copper:hover{background:#8d5c3e}
+.btn-ghost{border-color:rgba(237,231,220,.4);color:var(--ivory);background:rgba(255,255,255,.06)}.btn-ghost:hover{background:var(--ivory);color:var(--charcoal)}
+
+/* nav */
+nav.top{position:fixed;inset:0 0 auto;z-index:50;transition:.3s;padding:16px 0}
+nav.top.solid{background:rgba(237,231,220,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none}
+nav.solid .logo,nav.solid .links a{color:var(--charcoal)}
+.logo b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:24px;letter-spacing:.14em;line-height:1}
+.logo small{display:block;font-size:8.5px;letter-spacing:.38em;font-weight:600;opacity:.75}
+.mark{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px}.mark i{background:var(--sand)}.mark i:nth-child(1){background:var(--copper)}.mark i:nth-child(4){background:var(--taupe)}
+.links{display:flex;gap:26px}.links a{color:rgba(237,231,220,.85);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.links a:hover{color:var(--copper)}
+@media(max-width:900px){.links{display:none}}
+
+/* cover */
+.cover{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--ivory);background:var(--ink);overflow:hidden;padding:140px 0 80px}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04);animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translate(-1%,-1%)}}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 60%,rgba(0,0,0,.1)),linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%)}
+.cover .wrap{position:relative;z-index:1}
+.cover h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(46px,7vw,96px);line-height:1;margin:18px 0 22px;max-width:900px}
+.cover h1 em{color:var(--sand)}
+.cover p.sub{max-width:560px;color:rgba(237,231,220,.88);font-size:17px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;font-size:12.5px;color:rgba(237,231,220,.75)}
+.cover .meta b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400;color:var(--ivory)}
+.cover .eyebrow{color:var(--copper-l)}
+
+/* 3D map */
+.map-sec{background:var(--ink);color:var(--ivory);padding-bottom:60px}
+.map-sec .lead{color:rgba(237,231,220,.7)}
+.map-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:40px}
+@media(max-width:1000px){.map-grid{grid-template-columns:1fr}}
+.stage{position:relative;height:640px;perspective:1500px;overflow:hidden;cursor:grab;background:radial-gradient(ellipse at 50% 45%,rgba(166,111,77,.16),transparent 62%);border:1px solid rgba(237,231,220,.1);touch-action:none}
+.stage:active{cursor:grabbing}
+.scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.node{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:pointer;user-select:none}
+.node .card{transform:translate(-50%,-50%);white-space:nowrap;padding:9px 14px;border:1px solid rgba(237,231,220,.25);background:rgba(28,29,26,.88);font-size:12px;font-weight:600;color:var(--ivory);display:flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,transform .2s;backface-visibility:hidden}
+.node .card i{width:8px;height:8px;border-radius:50%;background:var(--sand);flex:none}
+.node.root .card{padding:16px 22px;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:400;border-color:var(--copper);background:rgba(166,111,77,.25)}
+.node.page .card{padding:12px 18px;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;border-color:var(--copper-l);background:rgba(41,42,38,.95)}
+.node.page .card i{background:var(--copper)}
+.node.feat .card i{background:#7fb3a3}
+.node.data .card{border-style:dashed}.node.data .card i{background:#8aa1c9;border-radius:2px}
+.node:hover .card,.node.on .card{background:var(--copper);border-color:var(--copper);transform:translate(-50%,-50%) scale(1.08)}
+.edge{position:absolute;left:0;top:0;height:1px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(201,187,167,.55),rgba(201,187,167,.15))}
+.edge.x{background:repeating-linear-gradient(90deg,rgba(166,111,77,.7) 0 6px,transparent 6px 11px)}
+.legend{position:absolute;left:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:rgba(237,231,220,.65)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%}
+.hint{position:absolute;right:16px;top:14px;font-size:11px;color:rgba(237,231,220,.5)}
+.ctl{position:absolute;right:14px;bottom:12px;display:flex;gap:6px}
+.ctl button{background:rgba(237,231,220,.08);border:1px solid rgba(237,231,220,.2);color:var(--ivory);font:600 11px Manrope;padding:6px 10px;cursor:pointer}
+.ctl button:hover{background:var(--copper)}
+.panel{border:1px solid rgba(237,231,220,.14);background:rgba(237,231,220,.04);padding:24px;align-self:start;position:sticky;top:90px}
+.panel .k{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-l)}
+.panel h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:32px;line-height:1.1;margin:6px 0 10px}
+.panel p{font-size:14px;color:rgba(237,231,220,.78)}
+.panel ul{margin:14px 0 0 0;list-style:none;display:grid;gap:7px}
+.panel li{font-size:13px;color:rgba(237,231,220,.85);padding-left:16px;position:relative}
+.panel li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:1px;background:var(--copper-l)}
+.panel img{margin-top:18px;border:1px solid rgba(237,231,220,.15)}
+.panel .tag{display:inline-block;margin-top:14px;font-size:10.5px;padding:4px 8px;border:1px solid rgba(237,231,220,.2);color:rgba(237,231,220,.7)}
+
+/* pages */
+.pg{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start;padding:70px 0;border-top:1px solid var(--line)}
+.pg:nth-of-type(even){grid-template-columns:1fr 1.25fr}
+.pg:nth-of-type(even) .shots{order:2}
+@media(max-width:960px){.pg,.pg:nth-of-type(even){grid-template-columns:1fr}.pg:nth-of-type(even) .shots{order:0}}
+.num{font-family:"Cormorant Garamond",serif;font-size:72px;line-height:.8;color:var(--sand)}
+.pg h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:44px;line-height:1.05;margin:10px 0 6px}
+.pg .url{font-size:12px;color:var(--taupe);font-weight:600;letter-spacing:.05em}
+.pg p.why{margin-top:14px;color:rgba(41,42,38,.75)}
+.list-h{margin-top:24px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.items{margin-top:10px;display:grid;gap:0;border-top:1px solid var(--line)}
+.items div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.items b{font-weight:700}
+.items span{color:rgba(41,42,38,.72)}
+@media(max-width:600px){.items div{grid-template-columns:1fr;gap:2px}}
+.browser{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(28,29,26,.35)}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#d8cfc2}
+.browser .bar span{margin-left:10px;font-size:11px;color:var(--taupe);background:#fff;padding:3px 10px;flex:1;max-width:340px}
+.tabs-s{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs-s button{border:1px solid var(--line);background:var(--paper);padding:7px 12px;font:600 11.5px Manrope;cursor:pointer;color:var(--charcoal)}
+.tabs-s button.on{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
+.cap{font-size:12px;color:var(--taupe);margin-top:10px}
+.phones{display:flex;gap:16px;margin-top:18px}
+.phones img{width:31%;border:6px solid var(--charcoal);border-radius:22px}
+
+/* journey */
+.journey{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:46px;counter-reset:s}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{padding:22px 20px 26px;border-left:1px solid var(--line);border-top:1px solid var(--line);position:relative;counter-increment:s;min-height:190px}
+.step:before{content:counter(s,decimal-leading-zero);font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--copper);line-height:1}
+.step h4{font-size:14.5px;margin:12px 0 6px}
+.step p{font-size:12.5px;color:rgba(41,42,38,.68)}
+.step .pl{position:absolute;right:14px;top:22px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+
+/* mini room */
+.room-sec{background:var(--charcoal);color:var(--ivory)}
+.room-sec .lead{color:rgba(237,231,220,.7)}
+.room-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:40px}
+@media(max-width:1000px){.room-grid{grid-template-columns:1fr}}
+.rstage{position:relative;height:560px;perspective:1300px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#3a3b36,#1f201d 70%);cursor:grab;touch-action:none}
+.room{position:absolute;left:50%;top:56%;transform-style:preserve-3d}
+.surf{position:absolute;left:0;top:0;background-color:#d9d2c6;background-repeat:repeat;cursor:pointer;transition:outline-color .2s;outline:3px solid transparent;outline-offset:-3px}
+.surf:after{content:"";position:absolute;inset:0;pointer-events:none}
+.surf.floor:after{background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.12),rgba(0,0,0,.28))}
+.surf.back:after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(255,255,255,.06) 60%,rgba(0,0,0,.22))}
+.surf.left:after{background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.12))}
+.surf.right:after{background:linear-gradient(270deg,rgba(0,0,0,.36),rgba(0,0,0,.12))}
+.surf.sel{outline-color:var(--copper)}
+.surf:hover{outline-color:rgba(201,148,116,.6)}
+.rhint{position:absolute;left:16px;top:14px;font-size:11px;color:rgba(237,231,220,.55)}
+.surfs{display:flex;flex-wrap:wrap;gap:6px;position:absolute;left:14px;bottom:14px}
+.surfs button{background:rgba(28,29,26,.8);border:1px solid rgba(237,231,220,.2);color:var(--ivory);font:600 11px Manrope;padding:7px 11px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+.surfs button.on{background:var(--copper);border-color:var(--copper)}
+.rside{display:grid;gap:18px;align-content:start}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw button{aspect-ratio:1;border:0;background-size:cover;background-position:center;cursor:pointer;outline:2px solid transparent;outline-offset:2px;position:relative}
+.sw button.on{outline-color:var(--copper)}
+.sw button:hover{transform:translateY(-2px)}
+.tinfo{border:1px solid rgba(237,231,220,.14);padding:16px;font-size:13px}
+.tinfo h4{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px}
+.tinfo .r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(237,231,220,.08);color:rgba(237,231,220,.8)}
+.tinfo .r b{color:var(--ivory)}
+.calc{background:var(--copper);padding:16px;font-size:13px}
+.calc .big{font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1}
+.calc small{display:block;opacity:.8;margin-top:6px;font-size:11px}
+
+/* architecture */
+.layers{margin-top:46px;display:grid;gap:12px}
+.layer{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--line);background:var(--paper)}
+.layer h5{padding:18px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border-right:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.layer h5 i{width:10px;height:10px;border-radius:50%}
+.layer .bx{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.layer .bx div{background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:13px;min-width:150px}
+.layer .bx div small{display:block;color:var(--taupe);font-size:11.5px}
+@media(max-width:700px){.layer{grid-template-columns:1fr}.layer h5{border-right:0;border-bottom:1px solid var(--line)}}
+.arrow{text-align:center;color:var(--taupe);font-size:12px;letter-spacing:.2em}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+
+/* checklist */
+.check{background:var(--paper)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:46px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);padding:26px}
+.box h4{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:28px;margin-bottom:6px}
+.box>p{font-size:13px;color:var(--taupe);margin-bottom:12px}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;align-items:start}
+.ck .d{width:16px;height:16px;border:1.5px solid var(--sand);margin-top:3px;display:grid;place-items:center;font-size:11px;color:#fff}
+.ck.ok .d{background:#5f8f6f;border-color:#5f8f6f}
+.ck small{display:block;color:var(--taupe);font-size:12px}
+.st{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;white-space:nowrap}
+.st.r{background:#e4efe6;color:#3f6b4d}.st.n{background:#f6e7dc;color:#93583a}.st.d{background:#ecebf3;color:#55577a}
+.summary-bar{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-size:13px}
+.summary-bar b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:400;margin-right:6px}
+
+footer{background:var(--ink);color:rgba(237,231,220,.7);padding:60px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i><i></i></span><span><b>SAARAN</b><small>CERAMICS</small></span></a>
+  <div class="links"><a href="#map">Site map</a><a href="#pages">Pages</a><a href="#journey">Journey</a><a href="#room">3D room</a><a href="#tech">Architecture</a><a href="#checklist">Checklist</a></div>
+</div></nav>
+
+<!-- COVER -->
+<header class="cover" id="top">
+  <img src="{{img:../../public/media/hero-poster.jpg|1800}}" alt="" />
+  <div class="wrap">
+    <p class="eyebrow">Website blueprint · Interactive demo</p>
+    <h1>The SAARAN Ceramics website — <em>what it includes and how it works.</em></h1>
+    <p class="sub">A walk-through of the main pages and features of the new SAARAN Ceramics website, plus everything we need from the showroom before the prototype is built.</p>
+    <div class="meta">
+      <div><b>4</b>main pages</div>
+      <div><b>58</b>real showroom tiles</div>
+      <div><b>6</b>room types in 3D</div>
+      <div><b>10</b>step customer journey</div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:40px;flex-wrap:wrap">
+      <a class="btn btn-copper" href="#map">Explore the site map →</a>
+      <a class="btn btn-ghost" href="#room">Try the 3D room</a>
+    </div>
+  </div>
+</header>
+
+<!-- 3D MAP -->
+<section class="map-sec" id="map">
+  <div class="wrap">
+    <p class="eyebrow">01 · Site architecture in 3D</p>
+    <h2 class="title">Everything on the site, <em>in one view.</em></h2>
+    <p class="lead">Drag to rotate, scroll to zoom. Click any point to see what it does. Copper points are pages, green points are features, and blue points are the data behind them. Dotted lines show where one part leads straight into another.</p>
+    <div class="map-grid">
+      <div class="stage" id="stage">
+        <div class="scene" id="scene"></div>
+        <div class="hint">Drag to rotate · scroll to zoom · click a point</div>
+        <div class="legend"><span><i style="background:var(--copper)"></i>Page</span><span><i style="background:#7fb3a3"></i>Feature</span><span><i style="background:#8aa1c9;border-radius:2px"></i>Data</span><span><i style="background:transparent;border:1px dashed var(--copper);border-radius:0;width:14px;height:0"></i>Direct link</span></div>
+        <div class="ctl"><button id="spin">Pause</button><button id="reset">Reset</button></div>
+      </div>
+      <aside class="panel" id="panel"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- PAGES -->
+<section id="pages">
+  <div class="wrap">
+    <p class="eyebrow">02 · The main pages</p>
+    <h2 class="title">Four pages, <em>each with one clear job.</em></h2>
+    <p class="lead">Only the pages a customer actually uses. Each one is shown with its sections and features, using previews from the working build.</p>
+
+    <article class="pg reveal">
+      <div class="shots">
+        <div class="tabs-s" data-g="home"></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>saaranceramics.in</span></div><img data-g-img="home" alt="Home page preview" /></div>
+        <p class="cap" data-g-cap="home"></p>
+      </div>
+      <div>
+        <div class="num">01</div>
+        <h3>Home</h3>
+        <p class="url">/ — the front door</p>
+        <p class="why">Makes a strong first impression with a film of the actual showroom, then sends customers either to the catalogue or to the 3D studio.</p>
+        <p class="list-h">What's on it</p>
+        <div class="items">
+          <div><b>Hero video</b><span>Cinematic film made from the SAARAN storefront photo, headline and two buttons: Explore Collections · Visualize Your Space</span></div>
+          <div><b>Featured collections</b><span>Statuario & whites, onyx & agate, wood, stone, decor, dark & dramatic</span></div>
+          <div><b>New arrivals</b><span>Latest tiles from the boards, open straight into the product view</span></div>
+          <div><b>Explore by room</b><span>Bathroom, bedroom, kitchen, living, outdoor, commercial</span></div>
+          <div><b>Tile Studio intro</b><span>Shows what the 3D visualizer does, with one button to start</span></div>
+          <div><b>Why SAARAN</b><span>Points supplied by the showroom (no invented claims)</span></div>
+          <div><b>Inspiration gallery</b><span>Real showroom displays, opens full-screen</span></div>
+          <div><b>About & contact</b><span>Storefront photo, address, phone, WhatsApp, hours, map, enquiry form</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pg reveal">
+      <div class="shots">
+        <div class="tabs-s" data-g="cat"></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>saaranceramics.in/collections</span></div><img data-g-img="cat" alt="Collections page preview" /></div>
+        <p class="cap" data-g-cap="cat"></p>
+      </div>
+      <div>
+        <div class="num">02</div>
+        <h3>Collections</h3>
+        <p class="url">/collections — the full catalogue</p>
+        <p class="why">Every tile on display in the showroom, photographed from the real boards, with sizes, finishes and tag prices.</p>
+        <p class="list-h">What's on it</p>
+        <div class="items">
+          <div><b>Search</b><span>By tile name or code (e.g. "Oceano" or SRN-KJ60120-01)</span></div>
+          <div><b>Filters & sort</b><span>Room, wall / floor, look (marble, wood, stone…), finish, size, brand · sort by price or name</span></div>
+          <div><b>Product view</b><span>4 real photos (tile, close-up, board, texture), full specifications, price per box</span></div>
+          <div><b>Product actions</b><span>Add to 3D visualizer · Favourite · Compare · Download spec sheet PDF · Ask on WhatsApp</span></div>
+          <div><b>Catalogue PDF</b><span>One-click branded catalogue of all tiles, or just the filtered ones</span></div>
+          <div><b>Compare drawer</b><span>Up to 3 tiles side by side, then preview them together in 3D</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pg reveal">
+      <div class="shots">
+        <div class="tabs-s" data-g="studio"></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>saaranceramics.in/studio</span></div><img data-g-img="studio" alt="Tile Studio preview" /></div>
+        <p class="cap" data-g-cap="studio"></p>
+      </div>
+      <div>
+        <div class="num">03</div>
+        <h3>Tile Studio</h3>
+        <p class="url">/studio — the core feature</p>
+        <p class="why">Customers design their own room in 3D with SAARAN's real tiles at real size, see the quantity and cost, and send the design to the showroom.</p>
+        <p class="list-h">What's in it</p>
+        <div class="items">
+          <div><b>3D room</b><span>Bathroom, bedroom, kitchen, living, commercial or custom · rotate, zoom, perspective / face-the-wall / top views</span></div>
+          <div><b>Room size</b><span>Width, length, height in metres or feet; the room rebuilds instantly</span></div>
+          <div><b>Tiles on each surface</b><span>Pick any wall or the floor, apply a different tile to each; tiles repeat at their true size</span></div>
+          <div><b>Laying options</b><span>Horizontal / vertical, stack or brick pattern, grout colour and width, part-height wall tiling</span></div>
+          <div><b>Upload your room</b><span>Customer's own photo: mark a wall or floor with 4 corners, tiles appear in perspective</span></div>
+          <div><b>Quantity & cost</b><span>Area, wastage, boxes, tile count, weight, cost; door and window areas deducted</span></div>
+          <div><b>Compare</b><span>3 tiles on the same wall from the same angle</span></div>
+          <div><b>Save, PDF, WhatsApp</b><span>My Design Collection, branded PDF design report, pre-filled WhatsApp enquiry</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pg reveal">
+      <div class="shots">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>saaranceramics.in/#contact</span></div><img src="{{shot:02-home-contact}}" alt="Contact and showroom preview" /></div>
+        <div class="phones"><img src="{{shot:20-mobile-home|700}}" alt="Mobile home" /><img src="{{shot:21-mobile-collections|700}}" alt="Mobile collections" /><img src="{{shot:22-mobile-studio|700}}" alt="Mobile studio" /></div>
+        <p class="cap">Contact details in this preview are placeholders until SAARAN confirms them. Every page also works on phones — previews at 390 px wide.</p>
+      </div>
+      <div>
+        <div class="num">04</div>
+        <h3>Contact & Showroom</h3>
+        <p class="url">/#contact — reachable from every page</p>
+        <p class="why">Turns interest into a visit or a call. Every enquiry button on the site leads here or to WhatsApp.</p>
+        <p class="list-h">What's on it</p>
+        <div class="items">
+          <div><b>Showroom details</b><span>Address, phone, email, opening hours, directions</span></div>
+          <div><b>Google Map</b><span>Embedded map with the exact showroom pin</span></div>
+          <div><b>WhatsApp</b><span>Click-to-chat; the message is pre-filled and the customer presses send themselves</span></div>
+          <div><b>Enquiry form</b><span>Name, phone, message, checked before sending via WhatsApp or email</span></div>
+          <div><b>Social links</b><span>Instagram, Facebook, YouTube</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <p class="eyebrow">03 · Customer journey</p>
+    <h2 class="title">From first visit <em>to enquiry, in ten steps.</em></h2>
+    <div class="steps">
+      <div class="step reveal"><span class="pl">Home</span><h4>Lands on the site</h4><p>Showroom film and headline; picks Explore Collections.</p></div>
+      <div class="step reveal"><span class="pl">Collections</span><h4>Browses tiles</h4><p>Filters by room, look or size; searches by name.</p></div>
+      <div class="step reveal"><span class="pl">Collections</span><h4>Opens a tile</h4><p>Real photos, size, finish, price per box.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Adds it to 3D</h4><p>"Add to visualizer" opens the Tile Studio with it loaded.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Sets up the room</h4><p>Chooses room type and enters real dimensions.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Tiles each surface</h4><p>Different tile per wall and floor, pattern and grout.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Compares options</h4><p>Up to three tiles on the same wall, same angle.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Gets quantities</h4><p>Boxes, tiles, weight and cost with wastage.</p></div>
+      <div class="step reveal"><span class="pl">Studio</span><h4>Downloads the PDF</h4><p>Branded design report with images and estimate.</p></div>
+      <div class="step reveal"><span class="pl">WhatsApp</span><h4>Sends an enquiry</h4><p>Pre-filled message to SAARAN; the customer presses send.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINI ROOM -->
+<section class="room-sec" id="room">
+  <div class="wrap">
+    <p class="eyebrow">04 · Try it — a small 3D room</p>
+    <h2 class="title">Pick a surface, <em>pick a tile.</em></h2>
+    <p class="lead">A light version of the Tile Studio, built into this file. The tiles are real SAARAN tile photos, laid at their true size on a 4.0 × 3.0 m room with 2.7 m walls. The full site adds furniture, lighting, room sizes, patterns, grout and more.</p>
+    <div class="room-grid">
+      <div class="rstage" id="rstage">
+        <div class="room" id="room3d"></div>
+        <div class="rhint">Drag to look around · click a wall or the floor</div>
+        <div class="surfs" id="surfs"></div>
+      </div>
+      <div class="rside">
+        <div class="sw" id="sw"></div>
+        <div class="tinfo" id="tinfo"></div>
+        <div class="calc" id="calc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="tech">
+  <div class="wrap">
+    <p class="eyebrow">05 · How it's built</p>
+    <h2 class="title">Simple layers, <em>easy to update later.</em></h2>
+    <p class="lead">Product data and business details sit apart from the design. Prices, tiles and contact details can be changed without touching the pages, and the site is ready for an admin panel or database later.</p>
+    <div class="layers">
+      <div class="layer reveal"><h5><i style="background:var(--copper)"></i>Pages</h5><div class="bx"><div>Home<small>first impression</small></div><div>Collections<small>catalogue & product view</small></div><div>Tile Studio<small>3D + photo + estimate</small></div><div>Contact & Showroom<small>visit / call / WhatsApp</small></div></div></div>
+      <div class="arrow">▼ use</div>
+      <div class="layer reveal"><h5><i style="background:#7fb3a3"></i>Features</h5><div class="bx"><div>3D visualizer<small>Three.js, real-size tiles</small></div><div>Photo mapper<small>4-corner perspective</small></div><div>Calculator<small>boxes, tiles, weight, cost</small></div><div>PDF generator<small>reports, spec sheets, catalogue</small></div><div>WhatsApp<small>click-to-chat, never auto-sends</small></div><div>Compare & save<small>3 designs, collection</small></div></div></div>
+      <div class="arrow">▼ read</div>
+      <div class="layer reveal"><h5><i style="background:#8aa1c9"></i>Data</h5><div class="bx"><div>Product catalogue<small>58 tiles · one data file</small></div><div>Business details<small>phone, address, map, WhatsApp</small></div><div>Customer's browser<small>favourites, saved designs</small></div></div></div>
+      <div class="arrow">▼ made from</div>
+      <div class="layer reveal"><h5><i style="background:var(--sand)"></i>Assets</h5><div class="bx"><div>Showroom tile PDFs<small>→ cleaned, seamless tile textures</small></div><div>Storefront photo<small>→ hero film & about section</small></div></div></div>
+    </div>
+    <div class="stack"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js · React Three Fiber</span><span class="chip">Framer Motion</span><span class="chip">jsPDF</span><span class="chip">Zustand</span><span class="chip">No server needed — static hosting</span></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="check" id="checklist">
+  <div class="wrap">
+    <p class="eyebrow">06 · Before the prototype</p>
+    <h2 class="title">What we have, <em>and what we need from SAARAN.</em></h2>
+    <p class="lead">Ticked items are already prepared from the showroom PDFs and storefront photo. The rest need to come from the showroom so the site shows only real, confirmed information.</p>
+    <div class="summary-bar" id="sumbar"></div>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top"><span class="mark"><i></i><i></i><i></i><i></i></span><span><b>SAARAN</b><small>CERAMICS</small></span></a>
+  <span>Website blueprint & demo · Previews are from the working build; contact details shown there are placeholders.</span>
+</div></footer>
+
+<script>
+/* ---------------- data injected at build ---------------- */
+const SHOTS = {{json:shots}};
+const TILES = {{json:tiles}};
+
+/* nav */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*0.6),{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* page galleries */
+const G={
+  home:[['Hero','01-home-hero','Hero: the storefront film with the headline and two main buttons.'],['Collections','02-home-collections','Featured collections from the showroom boards.'],['Rooms','02-home-rooms','Explore by room: each card opens the 3D studio with that room.'],['Studio intro','02-home-studio','Tile Studio introduction.'],['Gallery','02-home-inspiration','Inspiration gallery of real showroom displays.']],
+  cat:[['Catalogue','03-collections','Catalogue header with collection tabs, search, filters and sort.'],['Grid','03-collections-grid','All tiles with real board photos; hover shows the full board.'],['Product view','04-product-modal','Product view: photos, specifications and all actions.']],
+  studio:[['Choose room','05-studio-welcome','Start: choose a room type or upload a photo.'],['3D room','06-studio-bathroom','Bathroom in 3D with real tiles on each wall and floor.'],['Face the wall','07-studio-front-view','Front-facing view of the selected wall.'],['Pattern & grout','08-studio-surface','Surface options: orientation, pattern, grout, tiled height.'],['Estimate','09-studio-estimate','Quantity & cost per tile, with wastage and totals.'],['Compare','10-studio-compare','Three tiles compared on the same wall.'],['Summary & PDF','11-studio-summary','Summary: save, PDF report, WhatsApp enquiry.'],['Kitchen','12-studio-kitchen','Kitchen room.'],['Bedroom','13-studio-bedroom','Bedroom room.'],['Your photo','15-photo-editor','Upload your room: tiles mapped onto a photo in perspective.'],['Before / after','16-photo-compare','Photo before and after, with a slider.']]
+};
+for(const g in G){
+  const tabs=document.querySelector(`[data-g="${g}"]`),img=document.querySelector(`[data-g-img="${g}"]`),cap=document.querySelector(`[data-g-cap="${g}"]`);
+  const list=G[g].filter(x=>SHOTS[x[1]]);
+  const show=i=>{img.src=SHOTS[list[i][1]];cap.textContent=list[i][2];[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j))};
+  list.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>show(i);tabs.appendChild(b)});
+  if(list.length) show(0);
+}
+
+/* ---------------- 3D site map ---------------- */
+const N=[
+ {id:'root',t:'SAARAN Ceramics website',k:'root',p:[0,0,0],d:'The complete website: four pages, the tools inside them, and the data they share.',l:['4 main pages','Works on phone, tablet and desktop','No login needed for customers'],s:'01-home-hero'},
+ {id:'home',t:'Home',k:'page',p:[0,-40,-300],d:'The front door. A film of the real showroom, then clear routes to the catalogue and the 3D studio.',l:['Hero video & headline','Featured collections, new arrivals','Explore by room','Tile Studio intro','Why SAARAN, gallery, about'],s:'01-home-hero'},
+ {id:'cat',t:'Collections',k:'page',p:[300,-40,0],d:'The full showroom catalogue — every tile photographed from the boards.',l:['Search by name or code','Filters: room, surface, look, finish, size, brand','Sort by price or name','Catalogue PDF'],s:'03-collections-grid'},
+ {id:'studio',t:'Tile Studio',k:'page',p:[0,-40,300],d:'The core feature: design a room in 3D with real tiles at real size.',l:['6 room types + custom size','Different tile on every surface','Views: perspective, face-the-wall, top','Before / after'],s:'06-studio-bathroom'},
+ {id:'contact',t:'Contact & Showroom',k:'page',p:[-300,-40,0],d:'Turns interest into a visit, call or WhatsApp chat.',l:['Address, phone, email, hours','Google Map pin','Enquiry form','Social links'],s:'02-home-contact'},
+ {id:'hero',t:'Hero film',k:'feat',p:[-120,-190,-420],d:'A looping film made from the SAARAN storefront photo.',l:['Plays muted, loops seamlessly','Lighter version for phones','Still image if video can\'t play'],s:'01-home-hero'},
+ {id:'rooms',t:'Explore by room',k:'feat',p:[140,-170,-430],d:'Six room cards. Each opens the Tile Studio already set to that room.',l:['Bathroom, bedroom, kitchen','Living, outdoor, commercial'],s:'02-home-rooms'},
+ {id:'detail',t:'Product view',k:'feat',p:[470,-140,-90],d:'Everything about one tile, with every action a customer needs.',l:['4 real photos per tile','Size, finish, material, price per box','Add to visualizer · Favourite · Compare','Spec sheet PDF · WhatsApp'],s:'04-product-modal'},
+ {id:'filters',t:'Search & filters',k:'feat',p:[440,80,110],d:'Find the right tile in seconds.',l:['Name / code search','Room, surface, look, finish, size, brand'],s:'03-collections'},
+ {id:'catpdf',t:'Catalogue PDF',k:'feat',p:[380,170,-80],d:'A branded PDF of the catalogue — all tiles or the filtered list.',l:['Cover with storefront','6 tiles per page with prices'],s:null},
+ {id:'room3d',t:'3D room',k:'feat',p:[-150,-190,430],d:'A furnished room in 3D that updates instantly as dimensions and tiles change.',l:['Rotate, zoom, pan','Select a wall or floor','Tiles repeat at true size','Furniture on / off'],s:'06-studio-bathroom'},
+ {id:'photo',t:'Upload your room',k:'feat',p:[150,-200,450],d:'Tiles on the customer\'s own photo.',l:['Drag 4 corners onto the surface','Real size in cm','Keeps the photo\'s light and shade','Original vs preview slider'],s:'15-photo-editor'},
+ {id:'calc',t:'Quantity & cost',k:'feat',p:[300,30,420],d:'Exact quantities from each tile\'s real size and box spec.',l:['Area → +wastage → boxes (rounded up)','Tile count, weight, extra material','Cost per tile and total','Door / window areas deducted'],s:'09-studio-estimate'},
+ {id:'compare',t:'Compare',k:'feat',p:[-300,40,400],d:'Up to three tiles rendered on the same wall from the same angle.',l:['Side-by-side images','Specs table','Apply the winner'],s:'10-studio-compare'},
+ {id:'pdf',t:'PDF design report',k:'feat',p:[-90,170,470],d:'A branded report the customer can keep or share.',l:['Room, size, 3D image','Tiles with SKUs & specs','Boxes, weight, cost','Showroom contact & disclaimer'],s:'11-studio-summary'},
+ {id:'wa',t:'WhatsApp enquiry',k:'feat',p:[-360,140,180],d:'Opens WhatsApp with the full design pre-filled. Nothing is sent until the customer presses send.',l:['Tiles, sizes, quantities, cost','Customer name & phone','Works from product view, studio, contact'],s:null},
+ {id:'form',t:'Enquiry form',k:'feat',p:[-460,-150,-60],d:'Simple checked form that hands off to WhatsApp or email.',l:['Name, phone, message','Validation before sending'],s:null},
+ {id:'map',t:'Google Map',k:'feat',p:[-430,40,-200],d:'Embedded map with the showroom pin.',l:['Needs the exact pin from SAARAN'],s:null},
+ {id:'prod',t:'Product catalogue',k:'data',p:[190,250,120],d:'One data file with all 58 tiles — separate from the design, ready for an admin panel later.',l:['Name, code, brand, size, finish','Price per box from showroom tags','Box contents, coverage, weight','4 photos + 3D texture per tile'],s:null},
+ {id:'biz',t:'Business details',k:'data',p:[-200,260,-60],d:'Phone, WhatsApp, email, address, hours, map and social links — one settings file.',l:['Change once, updates everywhere','Also used in PDFs'],s:null},
+ {id:'assets',t:'Tile images',k:'data',p:[60,300,-220],d:'Real tile photos from the showroom PDFs, cleaned into seamless textures.',l:['Glare & labels removed','Even lighting','Exact tile proportions'],s:null},
+ {id:'saved',t:'Customer\'s browser',k:'data',p:[-60,260,300],d:'Favourites, compare list and saved designs stay on the customer\'s device.',l:['No account needed','Up to 12 saved designs'],s:null},
+];
+const E=[['root','home'],['root','cat'],['root','studio'],['root','contact'],['home','hero'],['home','rooms'],['cat','detail'],['cat','filters'],['cat','catpdf'],['studio','room3d'],['studio','photo'],['studio','calc'],['studio','compare'],['studio','pdf'],['studio','wa'],['contact','form'],['contact','map'],['contact','wa'],
+ ['rooms','room3d',1],['detail','room3d',1],['detail','wa',1],['form','wa',1],['prod','cat',1],['prod','studio',1],['assets','prod',1],['biz','contact',1],['biz','pdf',1],['saved','studio',1],['calc','pdf',1],['pdf','wa',1]];
+const scene=document.getElementById('scene'),stage=document.getElementById('stage'),panel=document.getElementById('panel');
+const byId={};N.forEach(n=>byId[n.id]=n);
+E.forEach(([a,b,x])=>{const A=byId[a].p,B=byId[b].p,dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],h=Math.hypot(dx,dz),L=Math.hypot(dx,dy,dz);
+  const e=document.createElement('div');e.className='edge'+(x?' x':'');e.style.width=L+'px';
+  e.style.transform=`translate3d(${A[0]}px,${A[1]}px,${A[2]}px) rotateY(${Math.atan2(-dz,dx)}rad) rotateZ(${Math.atan2(dy,h)}rad)`;scene.appendChild(e)});
+N.forEach(n=>{const el=document.createElement('div');el.className='node '+n.k;el.innerHTML=`<div class="card"><i></i>${n.t}</div>`;el.onclick=()=>select(n.id);n.el=el;scene.appendChild(el)});
+let rx=-14,ry=24,zoom=0.95,spin=true;
+function layout(){const s=Math.min(1,stage.clientWidth/900)*zoom;scene.style.transform=`scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg)`;N.forEach(n=>n.el.style.transform=`translate3d(${n.p[0]}px,${n.p[1]}px,${n.p[2]}px) rotateY(${-ry}deg) rotateX(${-rx}deg)`)}
+function select(id){const n=byId[id];N.forEach(m=>m.el.classList.toggle('on',m.id===id));
+  const kind={root:'Website',page:'Page',feat:'Feature',data:'Data'}[n.k];
+  panel.innerHTML=`<p class="k">${kind}</p><h3>${n.t}</h3><p>${n.d}</p><ul>${n.l.map(x=>`<li>${x}</li>`).join('')}</ul>${n.s&&SHOTS[n.s]?`<img src="${SHOTS[n.s]}" alt="${n.t} preview">`:''}${n.k==='data'?'<span class="tag">Behind the scenes — not a page customers see</span>':''}`}
+let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.node,.ctl'))return;drag={x:e.clientX,y:e.clientY,rx,ry};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;ry=drag.ry+(e.clientX-drag.x)*0.3;rx=Math.max(-60,Math.min(25,drag.rx-(e.clientY-drag.y)*0.25));layout()});
+stage.addEventListener('pointerup',()=>drag=null);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.6,zoom*(e.deltaY>0?.93:1.07)));layout()},{passive:false});
+document.getElementById('spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'Pause':'Rotate'};
+document.getElementById('reset').onclick=()=>{rx=-14;ry=24;zoom=.95;layout()};
+let last=performance.now();(function tick(t){const dt=Math.min(50,t-last);last=t;if(spin&&!drag){ry+=dt*0.006;layout()}requestAnimationFrame(tick)})(last);
+layout();select('root');
+
+/* ---------------- mini 3D room ---------------- */
+const RW=400,RD=300,RH=270,K=1.05; // cm, px per cm
+const room=document.getElementById('room3d'),rstage=document.getElementById('rstage');
+const SURF={floor:{w:RW,h:RD,l:'Floor'},back:{w:RW,h:RH,l:'Back wall'},left:{w:RD,h:RH,l:'Left wall'},right:{w:RD,h:RH,l:'Right wall'}};
+const state={sel:'back',tiles:{floor:TILES[3]?.id,back:TILES[0]?.id,left:TILES[1]?.id,right:TILES[1]?.id}};
+const tById={};TILES.forEach(t=>tById[t.id]=t);
+const els={};
+for(const k in SURF){const s=SURF[k],el=document.createElement('div');el.className='surf '+k;el.style.width=s.w*K+'px';el.style.height=s.h*K+'px';el.onclick=e=>{e.stopPropagation();selSurf(k)};els[k]=el;room.appendChild(el)}
+const W=RW*K,D=RD*K,H=RH*K;
+els.floor.style.transform=`translate(${-W/2}px,${-D/2}px) rotateX(90deg)`;
+els.back.style.transform=`translate3d(${-W/2}px,${-H}px,${-D/2}px)`;
+els.left.style.transform=`translate3d(${-W/2}px,${-H}px,${-D/2}px) rotateY(-90deg)`;els.left.style.transformOrigin='0 0';
+els.right.style.transform=`translate3d(${W/2}px,${-H}px,${-D/2}px) rotateY(-90deg)`;els.right.style.transformOrigin='0 0';
+els.floor.style.transformOrigin='50% 50%';
+// floor: centre it at y=0
+els.floor.style.transform=`translate3d(${-W/2}px,${-D/2}px,0) rotateX(90deg)`;
+function paint(k){const t=tById[state.tiles[k]],s=SURF[k],el=els[k];if(!t){el.style.backgroundImage='none';return}
+  el.style.backgroundImage=`url(${t.tex})`;el.style.backgroundSize=`${t.bw*K}px ${t.bh*K}px`;el.style.backgroundPosition= k==='floor'?'center':'left bottom'}
+const surfs=document.getElementById('surfs');
+for(const k of ['back','left','right','floor']){const b=document.createElement('button');b.textContent=SURF[k].l;b.dataset.k=k;b.onclick=()=>selSurf(k);surfs.appendChild(b)}
+const sw=document.getElementById('sw');
+TILES.forEach(t=>{const b=document.createElement('button');b.style.backgroundImage=`url(${t.thumb})`;b.title=`${t.name} · ${t.size}`;b.setAttribute('aria-label',t.name);b.onclick=()=>{state.tiles[state.sel]=t.id;paint(state.sel);info()};b.dataset.id=t.id;sw.appendChild(b)});
+function selSurf(k){state.sel=k;for(const j in els)els[j].classList.toggle('sel',j===k);[...surfs.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));info()}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function info(){const t=tById[state.tiles[state.sel]],s=SURF[state.sel];[...sw.children].forEach(b=>b.classList.toggle('on',b.dataset.id===t?.id));
+  const area=s.w*s.h/1e4,req=area*1.1,boxes=Math.ceil(req/t.cov),tiles=Math.ceil(req/(t.tw*t.th/1e4));
+  document.getElementById('tinfo').innerHTML=`<p class="eyebrow" style="color:var(--copper-l)">${s.l}</p><h4>${t.name}</h4><div class="r"><span>Brand</span><b>${t.brand}</b></div><div class="r"><span>Tile size</span><b>${t.size}</b></div><div class="r"><span>Finish</span><b>${t.finish}</b></div><div class="r"><span>Price</span><b>${t.price?inr(t.price)+' / box':'On request'}</b></div>`;
+  document.getElementById('calc').innerHTML=`<div style="font-size:10.5px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;opacity:.85">Estimate for this ${state.sel==='floor'?'floor':'wall'}</div><div class="big" style="margin-top:8px">${boxes} boxes</div><div style="margin-top:6px">${(area).toFixed(2)} m² + 10% wastage · ${tiles} tiles · ${t.price?inr(boxes*t.price):'price on request'}</div><small>Indicative only, for this demo room. Box specs are typical values.</small>`}
+['back','left','right','floor'].forEach(paint);selSurf('back');
+let rrx=-16,rry=-28,rdrag=null;
+function rlayout(){const s=Math.min(1,rstage.clientWidth/820);room.style.transform=`scale(${s*0.95}) rotateX(${rrx}deg) rotateY(${rry}deg) translateY(${H*0.35}px)`;
+  els.left.style.visibility=rry<-2?'hidden':'visible';els.right.style.visibility=rry>2?'hidden':'visible'}
+// hide the wall nearest the viewer so the room reads like a dollhouse
+rstage.addEventListener('pointerdown',e=>{if(e.target.closest('.surfs'))return;rdrag={x:e.clientX,y:e.clientY,rx:rrx,ry:rry}});
+addEventListener('pointermove',e=>{if(!rdrag)return;rry=Math.max(-55,Math.min(55,rdrag.ry+(e.clientX-rdrag.x)*0.25));rrx=Math.max(-40,Math.min(-4,rdrag.rx-(e.clientY-rdrag.y)*0.2));rlayout()});
+addEventListener('pointerup',()=>rdrag=null);
+rlayout();addEventListener('resize',()=>{layout();rlayout()});
+
+/* ---------------- checklist ---------------- */
+const CK=[
+ {h:'Business details',p:'Shown on the contact section, footer, PDFs and WhatsApp.',i:[
+  ['Registered business name','SAARAN Ceramics Pvt. Ltd. — read from the shop sign','r'],
+  ['Showroom address','Full address with landmark & PIN code','n'],
+  ['Phone number','Main showroom number','n'],
+  ['WhatsApp number','Number that should receive enquiries','n'],
+  ['Email address','For enquiries and the contact form','n'],
+  ['Opening hours','Days and timings, holidays','n'],
+  ['Google Maps pin','Exact location link for the embedded map','n'],
+  ['Social media links','Instagram / Facebook / YouTube, if any','n'],
+  ['GST number','Optional — only if it should appear on PDF estimates','d']]},
+ {h:'Products & prices',p:'58 tiles are already prepared from the showroom PDFs.',i:[
+  ['Tile photos','58 designs cleaned into high-quality images & 3D textures','r'],
+  ['Sizes and brands','60×60 and 60×120 cm · Kajaria & Johnson','r'],
+  ['Names & prices from tags','Read from showroom tags where legible','r'],
+  ['Confirm unreadable names','Some tags were not legible — marked "name to confirm"','n'],
+  ['Missing prices','Tiles without a tag show "Price on request"','n'],
+  ['Box details','Tiles per box, coverage, weight, thickness (typical values used now)','n'],
+  ['Stock & new arrivals','Which tiles are in stock; any new designs to add','n'],
+  ['Featured tiles','Which designs to highlight on the home page','d']]},
+ {h:'Photos & content',p:'Real content builds trust — nothing is invented.',i:[
+  ['Storefront photo & hero film','Made from the shop photo','r'],
+  ['Brand colours & style','Ivory, sand, charcoal, copper — from the showroom look','r'],
+  ['Logo files','Original logo (PNG/SVG) if one exists','n'],
+  ['Installation photos','Real bathrooms, kitchens, floors done with SAARAN tiles','n'],
+  ['Showroom interior photos','Display boards, team, counter','n'],
+  ['About us','Story, year started, what makes SAARAN different','n'],
+  ['"Why SAARAN" points','Only real facts (brands, service, delivery, experience)','n'],
+  ['Certifications / dealerships','Only if real and documented','d']]},
+ {h:'Decisions',p:'Quick choices that shape the prototype.',i:[
+  ['Main pages','Home · Collections · Tile Studio · Contact & Showroom','r'],
+  ['Who answers enquiries','Person / number for WhatsApp & form','n'],
+  ['Installation cost','Show a labour rate per sq ft in estimates, or not','d'],
+  ['Language','English only, or English + Hindi','d'],
+  ['Domain & hosting','e.g. saaranceramics.in — buy / connect','n'],
+  ['Future admin panel','To update tiles & prices without a developer','d']]},
+];
+const cols=document.getElementById('cols');let cR=0,cN=0,cD=0;
+CK.forEach(g=>{const b=document.createElement('div');b.className='box reveal';b.innerHTML=`<h4>${g.h}</h4><p>${g.p}</p>`+g.i.map(([t,s,st])=>{st==='r'?cR++:st==='n'?cN++:cD++;return `<div class="ck ${st==='r'?'ok':''}"><span class="d">${st==='r'?'✓':''}</span><span>${t}<small>${s}</small></span><span class="st ${st}">${st==='r'?'Ready':st==='n'?'Needed':'To decide'}</span></div>`}).join('');cols.appendChild(b);io.observe(b)});
+document.getElementById('sumbar').innerHTML=`<span><b>${cR}</b>ready</span><span><b>${cN}</b>needed from SAARAN</span><span><b>${cD}</b>to decide</span>`;
+</script>
+</body>
+</html>

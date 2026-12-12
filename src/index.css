@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased; font-feature-settings: 'ss01'; }
+  h1, h2, h3, .serif { @apply font-serif; letter-spacing: -0.01em; }
+  ::selection { background: #a66f4d; color: #ede7dc; }
+  :focus-visible { outline: 2px solid #a66f4d; outline-offset: 2px; }
+  img { -webkit-user-drag: none; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-widest2 text-copper; }
+  .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] transition-all duration-500 ease-lux disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-charcoal text-ivory hover:bg-copper; }
+  .btn-copper { @apply btn bg-copper text-ivory hover:bg-copper-dark; }
+  .btn-ghost { @apply btn border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory; }
+  .btn-light { @apply btn border border-ivory/40 text-ivory backdrop-blur-[2px] hover:bg-ivory hover:text-charcoal; }
+  .btn-sm { @apply px-4 py-2.5 text-[11px]; }
+  .link-u { @apply relative inline-block after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
+  .hairline { @apply border-charcoal/10; }
+  .chip { @apply inline-flex items-center gap-1.5 border border-charcoal/15 px-3 py-1.5 text-[11px] font-medium tracking-wide text-charcoal/80 transition-colors hover:border-charcoal/50; }
+  .chip-on { @apply border-charcoal bg-charcoal text-ivory hover:border-charcoal; }
+  .field { @apply w-full border border-charcoal/15 bg-paper px-3.5 py-3 text-sm text-charcoal outline-none transition-colors placeholder:text-charcoal/35 focus:border-copper; }
+  .label { @apply mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-taupe; }
+  .placeholder-val { @apply border-b border-dashed border-copper/60 text-charcoal/70; }
+  .skeleton { background: linear-gradient(90deg, #e4ddd0 0%, #efe9df 40%, #e4ddd0 80%); background-size: 800px 100%; @apply animate-shimmer; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #c9bba7 transparent; }
+  .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #c9bba7; }
+}
+
+input[type='range'].range { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: #c9bba7; outline: none; }
+input[type='range'].range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #292a26; border: 3px solid #ede7dc; box-shadow: 0 0 0 1px #292a26; cursor: pointer; }
+input[type='range'].range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #292a26; border: 3px solid #ede7dc; cursor: pointer; }
+
+.grain::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
