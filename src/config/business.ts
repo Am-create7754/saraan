@@ -35,13 +35,12 @@ export const business = {
     { label: 'YouTube', url: '#', placeholder: true },
   ],
 
-  /** Google rating and review highlights. Update rating, count and asOf together when they change. */
+  /** Google rating and review highlights (the reviews themselves are in src/data/reviews.ts). Update rating, count and asOf together when they change. */
   googleReviews: {
     rating: 3.9,
     count: 15,
     asOf: 'December 2026',
     url: 'https://www.google.com/maps?cid=17887321155109368512',
-    quote: { text: 'All brands in 1 showroom at affordable price.', author: 'Piyush Ranjan' },
     themes: [
       { icon: 'brands', title: 'Many brands', text: 'Different tile brands to compare in a single visit.' },
       { icon: 'price', title: 'Fair prices', text: 'Customers describe the pricing as affordable.' },

@@ -10,6 +10,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/collections', label: 'Collections' },
   { to: '/studio', label: 'Tile Studio' },
+  { to: '/reviews', label: 'Reviews' },
   { to: '/#contact', label: 'Showroom' },
 ];
 
@@ -18,7 +19,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const favs = useShop((s) => s.favourites.length);
-  const overHero = pathname === '/' && !scrolled;
+  const overHero = (pathname === '/' || pathname.replace(/\/$/, '') === '/reviews') && !scrolled;
   const isStudio = pathname.startsWith('/studio');
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function Navbar() {
         <Link to="/" aria-label={`${business.name} home`} className="relative z-10">
           <Logo light={light} />
         </Link>
-        <ul className="hidden items-center gap-10 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-10">
           {links.map((l) => (
             <li key={l.to}>
               <NavLink

@@ -22,6 +22,7 @@ export default function Footer() {
             <li><Link className="link-u" to="/collections">Collections</Link></li>
             <li><Link className="link-u" to="/studio">Tile Studio</Link></li>
             <li><Link className="link-u" to="/#inspiration">Inspiration</Link></li>
+            <li><Link className="link-u" to="/reviews">Reviews</Link></li>
             <li><Link className="link-u" to="/#contact">Contact</Link></li>
           </ul>
         </div>

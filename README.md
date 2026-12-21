@@ -20,7 +20,7 @@ All business details live in **`src/config/business.ts`**. Values in `[square br
 | Field | What to set |
 |---|---|
 | `email` | Still needed. The email row and button stay hidden until it is set |
-| `googleReviews` | Rating, count and highlights from Google; update them together with `asOf` |
+| `googleReviews` | Rating, count and highlights from Google; update them together with `asOf`. The reviews on `/reviews` are in `src/data/reviews.ts` |
 | `whatsappNumber` | Digits with country code, e.g. `919876543210`. While empty, WhatsApp opens its contact picker with the message pre-filled. Messages are never sent automatically — the customer reviews and presses send. |
 | `mapsEmbedUrl`, `mapIsConfirmed` | Paste the Google Maps embed URL of the exact pin and set `mapIsConfirmed: true` (currently the shop listing) |
 | `social` | Instagram / Facebook / YouTube URLs |

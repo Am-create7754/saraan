@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Toasts from './components/Toasts';
 import Home from './pages/Home';
 import Collections from './pages/Collections';
+import ReviewsPage from './pages/Reviews';
 import NotFound from './pages/NotFound';
 import StudioLoader from './components/StudioLoader';
 
@@ -65,6 +66,7 @@ export default function App() {
                 </Suspense>
               }
             />
+            <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </motion.main>
