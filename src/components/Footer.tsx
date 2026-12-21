@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { business } from '../config/business';
+import { business, isPlaceholder, telHref } from '../config/business';
 import { Logo, Val } from './ui';
 import { openWhatsApp } from '../lib/whatsapp';
 
@@ -27,22 +27,22 @@ export default function Footer() {
         </div>
         <div className="md:col-span-3">
           <p className="eyebrow !text-sand">Showroom</p>
-          <ul className="mt-5 space-y-3.5 text-sm text-ivory/75">
+          <ul className="mt-5 space-y-3.5 text-sm text-ivory/90">
             <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-copper" /><span><Val v={business.address.line1} /><br /><Val v={business.address.line2} />, <Val v={business.address.state} /></span></li>
-            <li className="flex gap-3"><Phone size={16} className="mt-0.5 shrink-0 text-copper" /><Val v={business.phone} /></li>
-            <li className="flex gap-3"><Mail size={16} className="mt-0.5 shrink-0 text-copper" /><Val v={business.email} /></li>
+            <li className="flex gap-3"><Phone size={16} className="mt-0.5 shrink-0 text-copper" /><a className="link-u" href={telHref}>{business.phone}</a></li>
+            {!isPlaceholder(business.email) && <li className="flex gap-3"><Mail size={16} className="mt-0.5 shrink-0 text-copper" /><a className="link-u break-all" href={`mailto:${business.email}`}>{business.email}</a></li>}
           </ul>
         </div>
         <div className="md:col-span-3">
           <p className="eyebrow !text-sand">Hours</p>
-          <ul className="mt-5 space-y-2 text-sm text-ivory/75">
+          <ul className="mt-5 space-y-2 text-sm text-ivory/90">
             {business.hours.map((h) => (
               <li key={h.days} className="flex justify-between gap-4 border-b border-ivory/10 pb-2"><span>{h.days}</span><Val v={h.time} /></li>
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory/60">
-            {business.social.map((s) => (
-              <a key={s.label} href={s.url} className="link-u hover:text-ivory" title={s.placeholder ? 'Link to be added' : s.label} onClick={(e) => s.placeholder && e.preventDefault()}>
+            {business.social.filter((s) => !s.placeholder).map((s) => (
+              <a key={s.label} href={s.url} className="link-u hover:text-ivory" target="_blank" rel="noopener noreferrer">
                 {s.label}
               </a>
             ))}
@@ -50,9 +50,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-ivory/10">
-        <div className="container-x flex flex-col justify-between gap-3 py-6 text-[11px] text-ivory/40 sm:flex-row">
-          <p>© {new Date().getFullYear()} {business.legalName}. All rights reserved.</p>
-          <p>Demo website · Tile names & prices read from showroom tags · Some interior photography via Unsplash</p>
+        <div className="container-x flex flex-col justify-between gap-3 py-6 text-[11px] text-ivory/60 sm:flex-row">
+          <p>© {new Date().getFullYear()} {business.legalName} All rights reserved.</p>
+          <p>Prices and box quantities are indicative; please confirm with the showroom · Some interior photography via Unsplash</p>
         </div>
       </div>
     </footer>

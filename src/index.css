@@ -26,7 +26,7 @@
   .chip-on { @apply border-charcoal bg-charcoal text-ivory hover:border-charcoal; }
   .field { @apply w-full border border-charcoal/15 bg-paper px-3.5 py-3 text-sm text-charcoal outline-none transition-colors placeholder:text-charcoal/35 focus:border-copper; }
   .label { @apply mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-taupe; }
-  .placeholder-val { @apply border-b border-dashed border-copper/60 text-charcoal/70; }
+  .placeholder-val { @apply border-b border-dashed border-copper/60 opacity-80; }
   .skeleton { background: linear-gradient(90deg, #e4ddd0 0%, #efe9df 40%, #e4ddd0 80%); background-size: 800px 100%; @apply animate-shimmer; }
   .scroll-thin { scrollbar-width: thin; scrollbar-color: #c9bba7 transparent; }
   .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }

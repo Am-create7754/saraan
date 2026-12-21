@@ -7,6 +7,7 @@ import { business } from '../config/business';
 import { products, productById } from '../data/products';
 import { gallery, rooms, showroom } from '../data/site';
 import { Img, Reveal, SectionHead } from '../components/ui';
+import Reviews from '../components/Reviews';
 import ContactSection from '../components/ContactSection';
 import ProductModal from '../components/ProductModal';
 import type { Product } from '../types';
@@ -310,7 +311,6 @@ function Why() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-center text-[11px] text-taupe">Benefit copy is a placeholder for SAARAN to edit — no certifications or guarantees are claimed.</p>
       </div>
     </section>
   );
@@ -379,12 +379,11 @@ function About() {
           <SectionHead light eyebrow="About SAARAN" title={<>A warehouse of surfaces, <em className="text-sand">a studio for ideas</em></>} />
           <Reveal delay={0.1}>
             <p className="mt-6 text-[15px] leading-relaxed text-ivory/70">
-              {business.legalName} brings together large-format vitrified slabs, double-charge floors, matt essentials and decor walls under one roof — displayed as full boards and real room settings so you can judge colour, veining and scale in person.
+              {business.legalName} is a tile distributor and dealer in Chapra, Bihar, with multiple brands in one store, including Kajaria, Johnson and Somany. We bring together large-format vitrified slabs, double-charge floors, matt essentials and decor walls under one roof — displayed as full boards and real room settings so you can judge colour, veining and scale in person.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-ivory/70">
               Our digital Tile Studio extends that showroom to your phone: design your room, compare finishes and send us an exact requirement in minutes.
             </p>
-            <p className="mt-4 text-[11px] text-ivory/40">[Brand story placeholder — replace with SAARAN's founding year, team and service area.]</p>
             <div className="mt-8 flex gap-3">
               <Link to="/#contact" className="btn-copper">Visit the showroom</Link>
               <button onClick={() => openWhatsApp(`Hello ${business.name}, I'd like to visit the showroom.`)} className="btn-light"><MessageCircle size={15} /> WhatsApp</button>
@@ -434,6 +433,7 @@ export default function Home() {
       <Why />
       <Inspiration />
       <About />
+      <Reviews />
       <ContactSection />
     </>
   );

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
-import { business } from '../config/business';
+import { business, isPlaceholder, telHref } from '../config/business';
 import { DemoTag, Reveal, SectionHead, Val } from './ui';
 import { openWhatsApp } from '../lib/whatsapp';
 import { toast, useShop } from '../store/useStore';
@@ -72,9 +72,9 @@ export default function ContactSection() {
                 <label className="label" htmlFor="c-msg">Message</label>
                 <textarea id="c-msg" rows={4} maxLength={1000} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className="field resize-none" placeholder="Room size, tiles you liked, timeline…" />
               </div>
-              <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              <div className={`mt-6 grid gap-2 ${isPlaceholder(business.email) ? '' : 'sm:grid-cols-2'}`}>
                 <button type="submit" className="btn-copper"><MessageCircle size={16} /> Send on WhatsApp</button>
-                <button type="button" onClick={viaEmail} className="btn-ghost"><Send size={15} /> Send by email</button>
+                {!isPlaceholder(business.email) && <button type="button" onClick={viaEmail} className="btn-ghost"><Send size={15} /> Send by email</button>}
               </div>
             </form>
           </Reveal>
@@ -82,9 +82,9 @@ export default function ContactSection() {
             <div className="bg-paper p-6 sm:p-8 sm:pt-0 lg:pt-0">
               <ul className="space-y-6 text-[15px]">
                 <li className="flex gap-4"><MapPin className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Showroom</p><p className="font-medium">{business.legalName}</p><Val v={business.address.line1} /><br /><Val v={business.address.line2} />, <Val v={business.address.state} /></div></li>
-                <li className="flex gap-4"><Phone className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Call</p><Val v={business.phone} /></div></li>
+                <li className="flex gap-4"><Phone className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Call</p><a className="link-u" href={telHref}>{business.phone}</a></div></li>
                 <li className="flex gap-4"><MessageCircle className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">WhatsApp</p><button className="link-u" onClick={() => openWhatsApp(`Hello ${business.name}, I'd like help choosing tiles.`)}>Start a chat</button></div></li>
-                <li className="flex gap-4"><Mail className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Email</p><Val v={business.email} /></div></li>
+                {!isPlaceholder(business.email) && <li className="flex gap-4"><Mail className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Email</p><a className="link-u break-all" href={`mailto:${business.email}`}>{business.email}</a></div></li>}
                 <li className="flex gap-4"><Clock className="mt-0.5 shrink-0 text-copper" size={20} /><div><p className="label">Opening hours</p>{business.hours.map((h) => <p key={h.days}>{h.days}: <Val v={h.time} /></p>)}</div></li>
               </ul>
             </div>

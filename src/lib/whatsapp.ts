@@ -11,8 +11,14 @@ export function whatsappUrl(text: string) {
 
 /** Opens WhatsApp Click-to-Chat with a pre-filled message. The customer reviews and sends it themselves. */
 export function openWhatsApp(text: string) {
-  const w = window.open(whatsappUrl(text), '_blank', 'noopener');
-  if (!w) window.location.href = whatsappUrl(text);
+  // A link click, not window.open: with "noopener" that always returns null, so success can't be told from a blocked popup.
+  const a = document.createElement('a');
+  a.href = whatsappUrl(text);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
 export function productEnquiry(p: Product, customer?: { name?: string; phone?: string }) {

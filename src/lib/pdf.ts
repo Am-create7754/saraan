@@ -305,7 +305,7 @@ export async function designReport(o: {
   d.setFontSize(8);
   text(d, C.taupe);
   const addr = [business.address.line1, business.address.line2, business.address.state].join(', ');
-  d.text(`${addr}  ·  ${business.phone}  ·  ${business.email}`, 16, y + 9, { maxWidth: 178 });
+  d.text([addr, business.phone, business.email].filter((v) => !isPlaceholder(v)).join('  ·  '), 16, y + 9, { maxWidth: 178 });
 
   const pages = d.getNumberOfPages();
   for (let i = 1; i <= pages; i++) {
