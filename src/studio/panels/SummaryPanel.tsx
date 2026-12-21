@@ -104,17 +104,17 @@ export default function SummaryPanel() {
       <section className="space-y-3">
         <p className="label">Your details</p>
         <div>
-          <input className="field !py-2 text-sm" placeholder="Name *" aria-label="Your name" value={c.name} onChange={(e) => shop.setCustomer({ name: e.target.value })} />
+          <input className="field !py-2 text-sm" placeholder="Name *" aria-label="Your name" maxLength={80} value={c.name} onChange={(e) => shop.setCustomer({ name: e.target.value })} />
           {errors.name && <p className="mt-1 text-xs text-red-700">{errors.name}</p>}
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <input className="field !py-2 text-sm" placeholder="Phone" inputMode="tel" aria-label="Phone" value={c.phone} onChange={(e) => shop.setCustomer({ phone: e.target.value })} />
+            <input className="field !py-2 text-sm" placeholder="Phone" inputMode="tel" aria-label="Phone" maxLength={20} value={c.phone} onChange={(e) => shop.setCustomer({ phone: e.target.value })} />
             {errors.phone && <p className="mt-1 text-xs text-red-700">{errors.phone}</p>}
           </div>
-          <input className="field !py-2 text-sm" placeholder="City" aria-label="City" value={c.city} onChange={(e) => shop.setCustomer({ city: e.target.value })} />
+          <input className="field !py-2 text-sm" placeholder="City" aria-label="City" maxLength={60} value={c.city} onChange={(e) => shop.setCustomer({ city: e.target.value })} />
         </div>
-        <textarea className="field !py-2 text-sm" rows={2} placeholder="Note (optional)" aria-label="Note" value={c.note} onChange={(e) => shop.setCustomer({ note: e.target.value })} />
+        <textarea className="field !py-2 text-sm" rows={2} placeholder="Note (optional)" aria-label="Note" maxLength={500} value={c.note} onChange={(e) => shop.setCustomer({ note: e.target.value })} />
       </section>
 
       <div className="grid gap-2">

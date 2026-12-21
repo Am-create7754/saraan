@@ -41,7 +41,7 @@ export default function ContactSection() {
   const field = (k: keyof typeof f, label: string, type = 'text', ph = '') => (
     <div>
       <label className="label" htmlFor={`c-${k}`}>{label}</label>
-      <input id={`c-${k}`} type={type} value={f[k]} placeholder={ph} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={`field ${errors[k] ? '!border-[#a04a3a]' : ''}`} aria-invalid={!!errors[k]} />
+      <input id={`c-${k}`} type={type} maxLength={k === 'email' ? 120 : k === 'phone' ? 20 : 80} value={f[k]} placeholder={ph} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={`field ${errors[k] ? '!border-[#a04a3a]' : ''}`} aria-invalid={!!errors[k]} />
       {errors[k] && <p className="mt-1 text-xs text-[#a04a3a]">{errors[k]}</p>}
     </div>
   );
@@ -70,7 +70,7 @@ export default function ContactSection() {
               </div>
               <div className="mt-4">
                 <label className="label" htmlFor="c-msg">Message</label>
-                <textarea id="c-msg" rows={4} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className="field resize-none" placeholder="Room size, tiles you liked, timeline…" />
+                <textarea id="c-msg" rows={4} maxLength={1000} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className="field resize-none" placeholder="Room size, tiles you liked, timeline…" />
               </div>
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 <button type="submit" className="btn-copper"><MessageCircle size={16} /> Send on WhatsApp</button>
@@ -90,9 +90,9 @@ export default function ContactSection() {
             </div>
             <div className="relative min-h-[320px] bg-sand/40">
               {!mapLoaded && <div className="skeleton absolute inset-0" />}
-              <iframe title="SAARAN Ceramics location map" src={business.mapsEmbedUrl} onLoad={() => setMapLoaded(true)} className="absolute inset-0 h-full w-full grayscale-[35%]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title="SAARAN Ceramics location map" src={business.mapsEmbedUrl} onLoad={() => setMapLoaded(true)} className="absolute inset-0 h-full w-full grayscale-[35%]" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />
               {!business.mapIsConfirmed && <span className="absolute left-3 top-3"><DemoTag>Map pin to be confirmed</DemoTag></span>}
-              <a href={business.mapsLink} target="_blank" rel="noreferrer" className="btn-primary btn-sm absolute bottom-3 right-3">Open in Maps</a>
+              <a href={business.mapsLink} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm absolute bottom-3 right-3">Open in Maps</a>
             </div>
           </Reveal>
         </div>

@@ -62,7 +62,7 @@ export default function CatalogPanel({ onNext }: { onNext: () => void }) {
       <label className="relative block">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-taupe" />
         <span className="sr-only">Search tiles</span>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or SKU" className="field !py-2.5 !pl-9 text-sm" />
+        <input value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder="Search name or SKU" className="field !py-2.5 !pl-9 text-sm" />
         {q && <button onClick={() => setQ('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-taupe" aria-label="Clear search"><X size={14} /></button>}
       </label>
       <div className="mt-3 flex flex-wrap gap-1">

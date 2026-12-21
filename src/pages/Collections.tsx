@@ -194,7 +194,7 @@ export default function Collections() {
             <label className="relative flex-1">
               <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-taupe" />
               <span className="sr-only">Search tiles</span>
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or SKU (e.g. Oceano, SRN-KJ60120)" className="field !pl-10" />
+              <input value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or SKU (e.g. Oceano, SRN-KJ60120)" className="field !pl-10" />
               {q && <button onClick={() => setQ('')} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-taupe"><X size={15} /></button>}
             </label>
             <div className="flex gap-2">

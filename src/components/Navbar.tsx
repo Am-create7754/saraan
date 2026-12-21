@@ -36,7 +36,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-lux ${
-        light ? 'bg-gradient-to-b from-black/45 to-transparent py-5' : 'border-b hairline bg-ivory/92 py-3 backdrop-blur-md'
+        light ? 'bg-gradient-to-b from-black/45 to-transparent py-5' : 'border-b hairline bg-ivory/95 py-3 backdrop-blur-md'
       } ${isStudio ? '!py-2.5' : ''}`}
     >
       <nav className="container-x flex items-center justify-between" aria-label="Main">

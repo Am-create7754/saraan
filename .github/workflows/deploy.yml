@@ -1,5 +1,8 @@
 # Builds the site and publishes it to the gh-pages branch on every push to main.
 # Live at https://am-create7754.github.io/saraan/
+#
+# Security: actions are pinned to exact commits (a moved tag can't change what runs), and the job that
+# runs npm packages has read-only access. Only the small deploy job, which runs no npm code, can write.
 name: Deploy to GitHub Pages
 
 on:
@@ -7,29 +10,54 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      # Reported in the log, but never blocks an urgent content fix from going live.
+      - run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
       - run: npm run build
         env:
           GH_PAGES: '1'
       # GitHub Pages serves 404.html for unknown paths; copying the app there makes deep links like /saraan/studio work.
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
-      - uses: peaceiris/actions-gh-pages@v4
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: dist
+      - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist

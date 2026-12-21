@@ -99,6 +99,11 @@ export default function PhotoStudio({ onExit }: { onExit: () => void }) {
         setError('That image is too small. Please use a photo at least 800 px wide.');
         return;
       }
+      // Guard against "decompression bomb" images that are small on disk but enormous in memory.
+      if (im.naturalWidth * im.naturalHeight > 60_000_000 || im.naturalWidth > 16000 || im.naturalHeight > 16000) {
+        setError('That image is too large to process (over 60 megapixels). Please use a smaller photo.');
+        return;
+      }
       setImg(im);
       setSrc(url);
       setResult(null);
@@ -109,7 +114,7 @@ export default function PhotoStudio({ onExit }: { onExit: () => void }) {
 
   const onFile = (f?: File | null) => {
     if (!f) return;
-    if (!/^image\//.test(f.type)) return setError('Please choose an image file (JPG, PNG or WebP).');
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return setError('Please choose a JPG, PNG or WebP photo.');
     if (f.size > 25 * 1024 * 1024) return setError('That photo is larger than 25 MB. Please use a smaller one.');
     const r = new FileReader();
     r.onload = () => load(r.result as string);
@@ -258,7 +263,7 @@ export default function PhotoStudio({ onExit }: { onExit: () => void }) {
               <button onClick={() => fileRef.current?.click()} className="btn-primary">Choose photo</button>
               <button onClick={() => load(SAMPLE)} className="btn-ghost">Try a sample room</button>
             </div>
-            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
+            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
           {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
           <p className="mx-auto mt-8 flex max-w-xl gap-2 text-left text-xs text-taupe"><Info size={14} className="mt-0.5 shrink-0 text-copper" />Photo preview is an approximation: it keeps your photo's light and shadow but cannot detect furniture automatically, so tiles also cover objects inside the marked area. For full control, use the 3D room studio.</p>
@@ -347,7 +352,7 @@ export default function PhotoStudio({ onExit }: { onExit: () => void }) {
               <p className="label">Tile · {productById(cur.productId)?.name}</p>
               <label className="relative block">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-taupe" />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or SKU" className="field !py-2 pl-9 text-sm" aria-label="Search tiles" />
+                <input value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} placeholder="Search name or SKU" className="field !py-2 pl-9 text-sm" aria-label="Search tiles" />
               </label>
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {list.map((p) => (

@@ -23,7 +23,7 @@ function DimInput({ label, value, min, max, unit, onChange }: { label: string; v
       <div className="flex items-end justify-between">
         <label className="label !mb-0" htmlFor={`dim-${label}`}>{label}</label>
         <span className="flex items-center gap-1">
-          <input id={`dim-${label}`} inputMode="decimal" value={txt} onChange={(e) => setTxt(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} className="w-20 border-b border-charcoal/20 bg-transparent py-0.5 text-right text-sm font-semibold outline-none focus:border-copper" />
+          <input id={`dim-${label}`} inputMode="decimal" maxLength={8} value={txt} onChange={(e) => setTxt(e.target.value)} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && commit()} className="w-20 border-b border-charcoal/20 bg-transparent py-0.5 text-right text-sm font-semibold outline-none focus:border-copper" />
           <span className="w-6 text-xs text-taupe">{unit}</span>
         </span>
       </div>
